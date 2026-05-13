@@ -87,7 +87,7 @@ trigramsEs.forEach(element => {
 });
 
 //INPUT FROM USER
-let input = "seja bem vindo à academia de código";
+let input = "Náutica";
 
 let textInput = input.toLowerCase();
 
@@ -102,7 +102,7 @@ trigramInput.forEach(element => {
   if (trigramPtProbs.get(element)) {
     prob1 += Math.log10(trigramPtProbs.get(element));
   } else {
-    prob2 += Math.log10(1 / (sumValuesPt + valuesPt.length));    
+    prob1 += Math.log10(1 / (sumValuesPt + valuesPt.length));    
   }
 
   if (trigramDeProbs.get(element)) {
@@ -116,10 +116,15 @@ trigramInput.forEach(element => {
   if (trigramEsProbs.get(element)) {
     prob3 += Math.log10(trigramEsProbs.get(element));
   } else {
-    prob2 += Math.log10(1 / (sumValuesEs + valuesEs.length));
+    prob3 += Math.log10(1 / (sumValuesEs + valuesEs.length));
   }
 });
 
 console.log(prob1);
 console.log(prob2);
 console.log(prob3);
+
+let maxProb = Math.max(prob1, prob2, prob3);
+if (maxProb === prob1) console.log("Detected language: Portuguese (PT)");
+else if (maxProb === prob2) console.log("Detected language: German (DE)");
+else console.log("Detected language: Spanish (ES)");
